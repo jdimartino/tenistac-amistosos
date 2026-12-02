@@ -12,7 +12,7 @@ Como administrador de **Tenis Táchira**, tienes acceso completo a todas las fun
 
 ## 2. Cómo Ingresar
 
-1. Abre tu navegador y ve a **canchas.tenistac.com**
+1. Abre tu navegador y ve a **capitanes.tenistac.com**
 2. Ingresa tu **usuario** y **contraseña**
 3. Toca **Ingresar**
 

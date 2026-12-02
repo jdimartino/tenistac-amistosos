@@ -17,7 +17,7 @@
 
 ## 2. Cómo Ingresar
 
-1. Abre tu navegador y ve a **canchas.tenistac.com**
+1. Abre tu navegador y ve a **capitanes.tenistac.com**
 2. Ingresa tu **usuario** (solo letras, sin espacios)
 3. Ingresa tu **contraseña**
 4. Toca **Ingresar**

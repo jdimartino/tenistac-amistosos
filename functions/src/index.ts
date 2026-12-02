@@ -297,7 +297,7 @@ export const createUser = onCall<
                 <p><strong>Usuario:</strong> ${username}</p>
                 <p><strong>Contraseña:</strong> ${data.password}</p>
               </div>
-              <p>Ingresá en <a href="https://canchas.tenistac.com">canchas.tenistac.com</a></p>
+              <p>Ingresá en <a href="https://capitanes.tenistac.com">capitanes.tenistac.com</a></p>
               <p style="color: #dc2626; font-size: 12px;">Por seguridad, te recomendamos cambiar tu contraseña la primera vez que ingreses.</p>
               <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 12px 0;">
               <p style="color: #9ca3af; font-size: 12px;">Club Táchira — Solicitud de Canchas</p>
@@ -729,7 +729,7 @@ export const sendEmailNotification = onDocumentCreated(
               <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 12px 0;">
               <p style="white-space: pre-wrap;">${cuerpo}</p>
             </div>
-            <a href="https://canchas.tenistac.com/mensajes/${threadId || ''}"
+            <a href="https://capitanes.tenistac.com/mensajes/${threadId || ''}"
                style="display: inline-block; background: #16a34a; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; margin-top: 8px;">
               Ver mensaje en TenisTac
             </a>
@@ -819,7 +819,7 @@ export const onReservaSolicitada = onDocumentCreated(
               <p><strong>Solicitado el:</strong> ${fechaSolicitud}</p>
               ${observaciones ? `<hr style="border: none; border-top: 1px solid #e5e7eb; margin: 12px 0;"><p><strong>Observaciones:</strong></p><p style="white-space: pre-wrap;">${observaciones}</p>` : ''}
             </div>
-            <a href="https://canchas.tenistac.com/admin"
+            <a href="https://capitanes.tenistac.com/admin"
                style="display: inline-block; background: #16a34a; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; margin-top: 8px;">
               Ver solicitudes en TenisTac
             </a>
@@ -919,7 +919,7 @@ export const adminResetPassword = onCall<
                 <p><strong>Usuario:</strong> ${userData.username}</p>
                 <p><strong>Nueva contraseña:</strong> ${newPassword}</p>
               </div>
-              <p>Ingresá en <a href="https://canchas.tenistac.com">canchas.tenistac.com</a></p>
+              <p>Ingresá en <a href="https://capitanes.tenistac.com">capitanes.tenistac.com</a></p>
               <p style="color: #dc2626; font-size: 12px;">Por seguridad, te recomendamos cambiar tu contraseña después de iniciar sesión.</p>
               <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 12px 0;">
               <p style="color: #9ca3af; font-size: 12px;">Club Táchira — Solicitud de Canchas</p>
@@ -1039,7 +1039,7 @@ export const rechazarReserva = onCall<{ reservaId: string; motivo: string }, Pro
               <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 12px 0;">
               <p><strong>Rechazado por:</strong> ${adminName}</p>
             </div>
-            <a href="https://canchas.tenistac.com/admin"
+            <a href="https://capitanes.tenistac.com/admin"
                style="display: inline-block; background: #16a34a; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; margin-top: 8px;">
               Ver solicitudes en TenisTac
             </a>
@@ -1207,7 +1207,7 @@ export const aprobarReserva = onCall<{ reservaId: string; turno: Turno; canchas:
               <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 12px 0;">
               <p><strong>Aprobado por:</strong> ${adminName}</p>
             </div>
-            <a href="https://canchas.tenistac.com/admin"
+            <a href="https://capitanes.tenistac.com/admin"
                style="display: inline-block; background: #16a34a; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; margin-top: 8px;">
               Ver solicitudes en TenisTac
             </a>
