@@ -1,8 +1,10 @@
 import { Suspense, lazy, type ReactNode } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './hooks/useAuth';
 import { Login } from './pages/Login';
 import { Calendario } from './pages/Calendario';
+import { EntrySelector } from './pages/EntrySelector';
+import { AcompanantesPlaceholder } from './pages/AcompanantesPlaceholder';
 import { Spinner } from './components/ui/Spinner';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 
@@ -17,6 +19,7 @@ const MensajeDetalle = lazy(() => import('./pages/MensajeDetalle').then((m) => (
 
 const ProtectedRoute = ({ children }: { children: ReactNode }) => {
   const { firebaseUser, loading } = useAuth();
+  const location = useLocation();
   if (loading) {
     return (
       <div className="flex h-screen items-center justify-center">
@@ -24,12 +27,13 @@ const ProtectedRoute = ({ children }: { children: ReactNode }) => {
       </div>
     );
   }
-  if (!firebaseUser) return <Navigate to="/login" replace />;
+  if (!firebaseUser) return <Navigate to="/login" replace state={{ from: location }} />;
   return <>{children}</>;
 };
 
 const AdminRoute = ({ children }: { children: ReactNode }) => {
-  const { usuario, loading } = useAuth();
+  const { firebaseUser, usuario, loading } = useAuth();
+  const location = useLocation();
   if (loading) {
     return (
       <div className="flex h-screen items-center justify-center">
@@ -37,7 +41,8 @@ const AdminRoute = ({ children }: { children: ReactNode }) => {
       </div>
     );
   }
-  if (usuario?.role !== 'admin') return <Navigate to="/" replace />;
+  if (!firebaseUser) return <Navigate to="/login" replace state={{ from: location }} />;
+  if (usuario?.role !== 'admin') return <Navigate to="/reservas" replace />;
   return <>{children}</>;
 };
 
@@ -54,14 +59,9 @@ function App() {
         >
           <Routes>
           <Route path="/login" element={<Login />} />
-          <Route
-            path="/"
-            element={
-              <ProtectedRoute>
-                <Calendario />
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/" element={<EntrySelector />} />
+          <Route path="/acompanantes" element={<AcompanantesPlaceholder />} />
+          <Route path="/reservas" element={<ProtectedRoute><Calendario /></ProtectedRoute>} />
           <Route
             path="/admin"
             element={

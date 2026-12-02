@@ -2,7 +2,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { AppShell } from '../../components/layout/AppShell';
 
 const tabs = [
-  { to: '/', label: '← Canchas' },
+  { to: '/reservas', label: '← Canchas' },
   { to: '/admin/usuarios', label: 'Usuarios' },
   { to: '/admin/solicitudes', label: 'Solicitudes' },
   { to: '/admin/historial', label: 'Historial' },
@@ -18,9 +18,7 @@ export const AdminLayout = () => {
       <div className="mb-4 border-b border-gray-200">
         <nav className="flex gap-2 overflow-x-auto" role="tablist" aria-label="Panel de administración">
           {tabs.map((tab) => {
-            const isActive = tab.to === '/'
-              ? location.pathname === '/'
-              : location.pathname === tab.to;
+            const isActive = location.pathname === tab.to;
             return (
               <Link
                 key={tab.to}

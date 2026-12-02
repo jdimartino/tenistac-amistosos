@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
@@ -11,13 +11,16 @@ export const Login = () => {
   const [submitting, setSubmitting] = useState(false);
   const { login, error } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
     try {
       await login(username.trim().toLowerCase(), password);
-      navigate('/');
+      const from = location.state?.from as { pathname?: string; search?: string; hash?: string } | undefined;
+      const returnTo = from?.pathname ? `${from.pathname}${from.search || ''}${from.hash || ''}` : '/reservas';
+      navigate(returnTo, { replace: true });
     } catch {
       // El error se maneja en AuthContext
     } finally {

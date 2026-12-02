@@ -14,8 +14,6 @@ export default defineConfig({
       workbox: {
         clientsClaim: true,
         skipWaiting: true,
-        // MAINTENANCE MODE — remove this line to revert (disables SPA navigation fallback so every navigation hits the network → maintenance)
-        navigateFallback: null,
       },
       manifest: {
         name: 'Tenis Táchira - Solicitud de Canchas',
