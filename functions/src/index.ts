@@ -185,6 +185,8 @@ export const createUser = onCall<
 >(
   {
     secrets: [brevoApiKey],
+    vpcConnector: 'projects/tenistac-amistosos/locations/us-central1/connectors/brevo-egress',
+    vpcConnectorEgressSettings: 'ALL_TRAFFIC',
   },
   async (request) => {
     try {
@@ -674,6 +676,8 @@ export const sendEmailNotification = onDocumentCreated(
   {
     document: 'mensajes/{mensajeId}',
     secrets: [brevoApiKey],
+    vpcConnector: 'projects/tenistac-amistosos/locations/us-central1/connectors/brevo-egress',
+    vpcConnectorEgressSettings: 'ALL_TRAFFIC',
   },
   async (event) => {
     const data = event.data?.data();
@@ -754,6 +758,8 @@ export const onReservaSolicitada = onDocumentCreated(
   {
     document: 'reservas/{reservaId}',
     secrets: [brevoApiKey],
+    vpcConnector: 'projects/tenistac-amistosos/locations/us-central1/connectors/brevo-egress',
+    vpcConnectorEgressSettings: 'ALL_TRAFFIC',
   },
   async (event) => {
     const data = event.data?.data();
@@ -879,6 +885,8 @@ export const adminResetPassword = onCall<
 >(
   {
     secrets: [brevoApiKey],
+    vpcConnector: 'projects/tenistac-amistosos/locations/us-central1/connectors/brevo-egress',
+    vpcConnectorEgressSettings: 'ALL_TRAFFIC',
   },
   async (request) => {
     if (!request.auth) {
@@ -949,6 +957,8 @@ export const adminResetPassword = onCall<
 export const rechazarReserva = onCall<{ reservaId: string; motivo: string }, Promise<{ success: boolean }>>(
   {
     secrets: [brevoApiKey],
+    vpcConnector: 'projects/tenistac-amistosos/locations/us-central1/connectors/brevo-egress',
+    vpcConnectorEgressSettings: 'ALL_TRAFFIC',
   },
   async (request) => {
     if (!request.auth) {
@@ -1102,6 +1112,8 @@ export const eliminarSolicitud = onCall<{ reservaId: string }, Promise<{ success
 export const aprobarReserva = onCall<{ reservaId: string; turno: Turno; canchas: number[]; solicitaChuruata: boolean }, Promise<{ success: boolean }>>(
   {
     secrets: [brevoApiKey],
+    vpcConnector: 'projects/tenistac-amistosos/locations/us-central1/connectors/brevo-egress',
+    vpcConnectorEgressSettings: 'ALL_TRAFFIC',
   },
   async (request) => {
     if (!request.auth) {
@@ -1261,6 +1273,8 @@ const getTodayInTimezone = (tz: string): string => {
 export const getEmailUsage = onCall<void, Promise<EmailUsageResponse>>(
   {
     secrets: [brevoApiKey],
+    vpcConnector: 'projects/tenistac-amistosos/locations/us-central1/connectors/brevo-egress',
+    vpcConnectorEgressSettings: 'ALL_TRAFFIC',
   },
   async (request) => {
     if (!request.auth) {
